@@ -1,0 +1,1687 @@
+{
+  "source": "Illustrative four-week scenario. All attendance and preparation quantities are synthetic, not field results.",
+  "startDate": "2026-09-17",
+  "endDate": "2026-10-14",
+  "services": [
+    {
+      "date": "2026-09-17",
+      "meal": "breakfast",
+      "menu": "Dosa, Sambar",
+      "attendance": 616,
+      "dishes": [
+        {
+          "name": "Dosa",
+          "preparedKg": 77.616,
+          "unservedKg": 3.696,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 59.321,
+          "unservedKg": 3.881,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "meal": "lunch",
+      "menu": "Rice, Sambar",
+      "attendance": 857,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 137.549,
+          "unservedKg": 8.999,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 102.754,
+          "unservedKg": 8.484,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "meal": "dinner",
+      "menu": "Rice, Dal",
+      "attendance": 759,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 99.277,
+          "unservedKg": 8.197,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 92.674,
+          "unservedKg": 9.184,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "meal": "breakfast",
+      "menu": "Paratha, Curd",
+      "attendance": 643,
+      "dishes": [
+        {
+          "name": "Paratha",
+          "preparedKg": 96.321,
+          "unservedKg": 6.301,
+          "ranOut": false
+        },
+        {
+          "name": "Curd",
+          "preparedKg": 42.052,
+          "unservedKg": 3.472,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "meal": "lunch",
+      "menu": "Rice, Chole",
+      "attendance": 884,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 149.352,
+          "unservedKg": 12.332,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 107.936,
+          "unservedKg": 10.696,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "meal": "dinner",
+      "menu": "Roti, Chole",
+      "attendance": 786,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 95.971,
+          "unservedKg": 9.511,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 90.783,
+          "unservedKg": 4.323,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 555,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 96.792,
+          "unservedKg": 7.992,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 73.926,
+          "unservedKg": 7.326,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 777,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 129.37,
+          "unservedKg": 12.82,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 81.585,
+          "unservedKg": 3.885,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 743,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 93.618,
+          "unservedKg": 4.458,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 87.451,
+          "unservedKg": 5.721,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 503,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 67.0,
+          "unservedKg": 6.64,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 47.534,
+          "unservedKg": 2.264,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 789,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 173.974,
+          "unservedKg": 8.284,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 54.875,
+          "unservedKg": 3.59,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 646,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 76.034,
+          "unservedKg": 4.974,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 77.455,
+          "unservedKg": 6.395,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 605,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 76.23,
+          "unservedKg": 3.63,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 58.262,
+          "unservedKg": 3.812,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 827,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 132.734,
+          "unservedKg": 8.684,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 90.143,
+          "unservedKg": 7.443,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 748,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 89.685,
+          "unservedKg": 7.405,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 91.331,
+          "unservedKg": 9.051,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 637,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 109.054,
+          "unservedKg": 7.134,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 83.32,
+          "unservedKg": 6.88,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "meal": "lunch",
+      "menu": "Rice, Rajma",
+      "attendance": 859,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 145.128,
+          "unservedKg": 11.983,
+          "ranOut": false
+        },
+        {
+          "name": "Rajma",
+          "preparedKg": 104.884,
+          "unservedKg": 10.394,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 806,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 107.359,
+          "unservedKg": 10.639,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 93.093,
+          "unservedKg": 4.433,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "meal": "breakfast",
+      "menu": "Upma, Chutney",
+      "attendance": 615,
+      "dishes": [
+        {
+          "name": "Upma",
+          "preparedKg": 100.553,
+          "unservedKg": 8.303,
+          "ranOut": false
+        },
+        {
+          "name": "Chutney",
+          "preparedKg": 20.48,
+          "unservedKg": 2.03,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 901,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 210.023,
+          "unservedKg": 20.813,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 61.493,
+          "unservedKg": 2.928,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "meal": "dinner",
+      "menu": "Roti, Mixed vegetables",
+      "attendance": 758,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 87.549,
+          "unservedKg": 4.169,
+          "ranOut": false
+        },
+        {
+          "name": "Mixed vegetables",
+          "preparedKg": 81.106,
+          "unservedKg": 5.306,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "meal": "breakfast",
+      "menu": "Dosa, Sambar",
+      "attendance": 645,
+      "dishes": [
+        {
+          "name": "Dosa",
+          "preparedKg": 85.914,
+          "unservedKg": 8.514,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 60.952,
+          "unservedKg": 2.902,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "meal": "lunch",
+      "menu": "Rice, Sambar",
+      "attendance": 867,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 136.553,
+          "unservedKg": 6.503,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 102.046,
+          "unservedKg": 6.676,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "meal": "dinner",
+      "menu": "Rice, Dal",
+      "attendance": 788,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 101.179,
+          "unservedKg": 6.619,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 94.481,
+          "unservedKg": 7.801,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "meal": "breakfast",
+      "menu": "Paratha, Curd",
+      "attendance": 672,
+      "dishes": [
+        {
+          "name": "Paratha",
+          "preparedKg": 98.784,
+          "unservedKg": 4.704,
+          "ranOut": false
+        },
+        {
+          "name": "Curd",
+          "preparedKg": 43.142,
+          "unservedKg": 2.822,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "meal": "lunch",
+      "menu": "Rice, Chole",
+      "attendance": 894,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 148.27,
+          "unservedKg": 9.7,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 107.191,
+          "unservedKg": 8.851,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "meal": "dinner",
+      "menu": "Roti, Chole",
+      "attendance": 796,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 95.44,
+          "unservedKg": 7.88,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 97.192,
+          "unservedKg": 9.632,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 565,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 96.728,
+          "unservedKg": 6.328,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 73.902,
+          "unservedKg": 6.102,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 806,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 131.781,
+          "unservedKg": 10.881,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 89.466,
+          "unservedKg": 8.866,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 753,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 100.3,
+          "unservedKg": 9.94,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 86.971,
+          "unservedKg": 4.141,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 532,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 69.586,
+          "unservedKg": 5.746,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 53.147,
+          "unservedKg": 5.267,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 799,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 186.247,
+          "unservedKg": 18.457,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 54.532,
+          "unservedKg": 2.597,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 675,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 77.963,
+          "unservedKg": 3.713,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 79.448,
+          "unservedKg": 5.198,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 615,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 81.918,
+          "unservedKg": 8.118,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 58.118,
+          "unservedKg": 2.768,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 856,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 134.82,
+          "unservedKg": 6.42,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 91.592,
+          "unservedKg": 5.992,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 758,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 89.217,
+          "unservedKg": 5.837,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 90.884,
+          "unservedKg": 7.504,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 647,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 108.696,
+          "unservedKg": 5.176,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 83.075,
+          "unservedKg": 5.435,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "meal": "lunch",
+      "menu": "Rice, Rajma",
+      "attendance": 869,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 144.124,
+          "unservedKg": 9.429,
+          "ranOut": false
+        },
+        {
+          "name": "Rajma",
+          "preparedKg": 104.193,
+          "unservedKg": 8.603,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 835,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 109.218,
+          "unservedKg": 9.018,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 101.953,
+          "unservedKg": 10.103,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "meal": "breakfast",
+      "menu": "Upma, Chutney",
+      "attendance": 644,
+      "dishes": [
+        {
+          "name": "Upma",
+          "preparedKg": 103.362,
+          "unservedKg": 6.762,
+          "ranOut": false
+        },
+        {
+          "name": "Chutney",
+          "preparedKg": 21.059,
+          "unservedKg": 1.739,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 911,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 208.528,
+          "unservedKg": 17.218,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 65.729,
+          "unservedKg": 6.514,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "meal": "dinner",
+      "menu": "Roti, Mixed vegetables",
+      "attendance": 787,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 96.093,
+          "unservedKg": 9.523,
+          "ranOut": false
+        },
+        {
+          "name": "Mixed vegetables",
+          "preparedKg": 82.635,
+          "unservedKg": 3.935,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "meal": "breakfast",
+      "menu": "Dosa, Sambar",
+      "attendance": 611,
+      "dishes": [
+        {
+          "name": "Dosa",
+          "preparedKg": 79.919,
+          "unservedKg": 6.599,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 61.039,
+          "unservedKg": 6.049,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "meal": "lunch",
+      "menu": "Rice, Sambar",
+      "attendance": 852,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 141.858,
+          "unservedKg": 14.058,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 98.406,
+          "unservedKg": 4.686,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "meal": "dinner",
+      "menu": "Rice, Dal",
+      "attendance": 754,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 95.004,
+          "unservedKg": 4.524,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 88.746,
+          "unservedKg": 5.806,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "meal": "breakfast",
+      "menu": "Paratha, Curd",
+      "attendance": 638,
+      "dishes": [
+        {
+          "name": "Paratha",
+          "preparedKg": 99.145,
+          "unservedKg": 9.825,
+          "ranOut": false
+        },
+        {
+          "name": "Curd",
+          "preparedKg": 40.194,
+          "unservedKg": 1.914,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "meal": "lunch",
+      "menu": "Rice, Chole",
+      "attendance": 860,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 139.965,
+          "unservedKg": 6.665,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 101.222,
+          "unservedKg": 6.622,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "meal": "dinner",
+      "menu": "Roti, Chole",
+      "attendance": 781,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 91.924,
+          "unservedKg": 6.014,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 93.642,
+          "unservedKg": 7.732,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 550,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 92.4,
+          "unservedKg": 4.4,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 70.62,
+          "unservedKg": 4.62,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 772,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 123.906,
+          "unservedKg": 8.106,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 84.148,
+          "unservedKg": 6.948,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 719,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 94.045,
+          "unservedKg": 7.765,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 87.79,
+          "unservedKg": 8.7,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 498,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 63.943,
+          "unservedKg": 4.183,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 48.854,
+          "unservedKg": 4.034,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 784,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 179.458,
+          "unservedKg": 14.818,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 56.566,
+          "unservedKg": 5.606,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 641,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 78.266,
+          "unservedKg": 7.756,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 74.036,
+          "unservedKg": 3.526,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 600,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 78.48,
+          "unservedKg": 6.48,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 59.94,
+          "unservedKg": 5.94,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 822,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 136.863,
+          "unservedKg": 13.563,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 86.31,
+          "unservedKg": 4.11,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 743,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 85.817,
+          "unservedKg": 4.087,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 87.451,
+          "unservedKg": 5.721,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 613,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 108.869,
+          "unservedKg": 10.789,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 77.238,
+          "unservedKg": 3.678,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "meal": "lunch",
+      "menu": "Rice, Rajma",
+      "attendance": 854,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 138.989,
+          "unservedKg": 6.619,
+          "ranOut": false
+        },
+        {
+          "name": "Rajma",
+          "preparedKg": 100.516,
+          "unservedKg": 6.576,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 801,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 102.848,
+          "unservedKg": 6.728,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 96.04,
+          "unservedKg": 7.93,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "meal": "breakfast",
+      "menu": "Upma, Chutney",
+      "attendance": 610,
+      "dishes": [
+        {
+          "name": "Upma",
+          "preparedKg": 96.075,
+          "unservedKg": 4.575,
+          "ranOut": false
+        },
+        {
+          "name": "Chutney",
+          "preparedKg": 19.581,
+          "unservedKg": 1.281,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 896,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 201.331,
+          "unservedKg": 13.171,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 63.482,
+          "unservedKg": 5.242,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "meal": "dinner",
+      "menu": "Roti, Mixed vegetables",
+      "attendance": 753,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 90.285,
+          "unservedKg": 7.455,
+          "ranOut": false
+        },
+        {
+          "name": "Mixed vegetables",
+          "preparedKg": 83.583,
+          "unservedKg": 8.283,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "meal": "breakfast",
+      "menu": "Dosa, Sambar",
+      "attendance": 642,
+      "dishes": [
+        {
+          "name": "Dosa",
+          "preparedKg": 82.433,
+          "unservedKg": 5.393,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 62.98,
+          "unservedKg": 5.2,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "meal": "lunch",
+      "menu": "Rice, Sambar",
+      "attendance": 864,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 141.264,
+          "unservedKg": 11.664,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 105.494,
+          "unservedKg": 10.454,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "meal": "dinner",
+      "menu": "Rice, Dal",
+      "attendance": 785,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 104.562,
+          "unservedKg": 10.362,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 90.667,
+          "unservedKg": 4.317,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "meal": "breakfast",
+      "menu": "Paratha, Curd",
+      "attendance": 650,
+      "dishes": [
+        {
+          "name": "Paratha",
+          "preparedKg": 99.19,
+          "unservedKg": 8.19,
+          "ranOut": false
+        },
+        {
+          "name": "Curd",
+          "preparedKg": 43.29,
+          "unservedKg": 4.29,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "meal": "lunch",
+      "menu": "Rice, Chole",
+      "attendance": 891,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 153.297,
+          "unservedKg": 15.192,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 102.911,
+          "unservedKg": 4.901,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "meal": "dinner",
+      "menu": "Roti, Chole",
+      "attendance": 793,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 91.592,
+          "unservedKg": 4.362,
+          "ranOut": false
+        },
+        {
+          "name": "Chole",
+          "preparedKg": 93.336,
+          "unservedKg": 6.106,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 562,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 99.811,
+          "unservedKg": 9.891,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 70.812,
+          "unservedKg": 3.372,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 784,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 123.48,
+          "unservedKg": 5.88,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 83.888,
+          "unservedKg": 5.488,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 750,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 96.3,
+          "unservedKg": 6.3,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 89.925,
+          "unservedKg": 7.425,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 529,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 66.654,
+          "unservedKg": 3.174,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 50.943,
+          "unservedKg": 3.333,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 796,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 178.861,
+          "unservedKg": 11.701,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 56.397,
+          "unservedKg": 4.657,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 653,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 78.295,
+          "unservedKg": 6.465,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 79.731,
+          "unservedKg": 7.901,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "meal": "breakfast",
+      "menu": "Idli, Sambar",
+      "attendance": 612,
+      "dishes": [
+        {
+          "name": "Idli",
+          "preparedKg": 78.581,
+          "unservedKg": 5.141,
+          "ranOut": false
+        },
+        {
+          "name": "Sambar",
+          "preparedKg": 60.037,
+          "unservedKg": 4.957,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "meal": "lunch",
+      "menu": "Rice, Dal",
+      "attendance": 853,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 139.465,
+          "unservedKg": 11.515,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 94.683,
+          "unservedKg": 9.383,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "meal": "dinner",
+      "menu": "Roti, Dal",
+      "attendance": 755,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 92.186,
+          "unservedKg": 9.136,
+          "ranOut": false
+        },
+        {
+          "name": "Dal",
+          "preparedKg": 87.202,
+          "unservedKg": 4.152,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "meal": "breakfast",
+      "menu": "Poha, Tea",
+      "attendance": 644,
+      "dishes": [
+        {
+          "name": "Poha",
+          "preparedKg": 112.314,
+          "unservedKg": 9.274,
+          "ranOut": false
+        },
+        {
+          "name": "Tea",
+          "preparedKg": 85.781,
+          "unservedKg": 8.501,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "meal": "lunch",
+      "menu": "Rice, Rajma",
+      "attendance": 866,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 148.995,
+          "unservedKg": 14.765,
+          "ranOut": false
+        },
+        {
+          "name": "Rajma",
+          "preparedKg": 100.023,
+          "unservedKg": 4.763,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "meal": "dinner",
+      "menu": "Rice, Paneer curry",
+      "attendance": 832,
+      "dishes": [
+        {
+          "name": "Rice",
+          "preparedKg": 104.832,
+          "unservedKg": 4.992,
+          "ranOut": false
+        },
+        {
+          "name": "Paneer curry",
+          "preparedKg": 97.926,
+          "unservedKg": 6.406,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "meal": "breakfast",
+      "menu": "Upma, Chutney",
+      "attendance": 641,
+      "dishes": [
+        {
+          "name": "Upma",
+          "preparedKg": 106.727,
+          "unservedKg": 10.577,
+          "ranOut": false
+        },
+        {
+          "name": "Chutney",
+          "preparedKg": 20.192,
+          "unservedKg": 0.962,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "meal": "lunch",
+      "menu": "Pulao, Raita",
+      "attendance": 908,
+      "dishes": [
+        {
+          "name": "Pulao",
+          "preparedKg": 200.214,
+          "unservedKg": 9.534,
+          "ranOut": false
+        },
+        {
+          "name": "Raita",
+          "preparedKg": 63.151,
+          "unservedKg": 4.131,
+          "ranOut": false
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "meal": "dinner",
+      "menu": "Roti, Mixed vegetables",
+      "attendance": 765,
+      "dishes": [
+        {
+          "name": "Roti",
+          "preparedKg": 90.041,
+          "unservedKg": 5.891,
+          "ranOut": false
+        },
+        {
+          "name": "Mixed vegetables",
+          "preparedKg": 83.385,
+          "unservedKg": 6.885,
+          "ranOut": false
+        }
+      ]
+    }
+  ]
+}

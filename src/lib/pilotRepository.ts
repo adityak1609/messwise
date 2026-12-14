@@ -1,7 +1,10 @@
+import { withDeviceLock } from './deviceLock';
 import { request } from './repository';
 import { pairUpdateError, validPair, type PlatePair } from './pilot';
 
-const KEY = 'messwise.pilot.v1';
+import { erasePhoto } from './localRepository';
+export const PILOT_KEY = 'messwise.pilot.v1';
+const KEY = PILOT_KEY;
 function read(): PlatePair[] {
   let data: unknown;
   try { data = JSON.parse(window.localStorage.getItem(KEY) ?? '[]'); }
@@ -12,16 +15,25 @@ function read(): PlatePair[] {
 export const localPilotRepository = {
   async list(): Promise<PlatePair[]> { return read().sort((a, b) => b.date.localeCompare(a.date)); },
   async save(pair: PlatePair): Promise<PlatePair> {
-    const pairs = read(); const previous = pairs.find(p => p.id === pair.id);
-    const error = validPair(pair) || pairUpdateError(pair, previous);
-    if (error) throw new Error(error);
-    const saved = structuredClone(pair);
-    try { window.localStorage.setItem(KEY, JSON.stringify([...pairs.filter(p => p.id !== pair.id), saved])); }
-    catch { throw new Error('The plate pair could not be saved. Browser storage may be full or blocked.'); }
-    return saved;
+    return withDeviceLock(async () => {
+      const pairs = read(); const previous = pairs.find(p => p.id === pair.id);
+      const error = validPair(pair) || pairUpdateError(pair, previous);
+      if (error) throw new Error(error);
+      const saved = structuredClone(pair);
+      try { window.localStorage.setItem(KEY, JSON.stringify([...pairs.filter(p => p.id !== pair.id), saved])); }
+      catch { throw new Error('The plate pair could not be saved. Browser storage may be full or blocked.'); }
+      return saved;
+    });
   },
   async score(_id: string): Promise<PlatePair> { throw new Error('Bedrock scoring is available in the AWS workspace. Human reviews work on this device.'); },
-  async remove(id: string): Promise<void> { window.localStorage.setItem(KEY, JSON.stringify(read().filter(p => p.id !== id))); },
+  async remove(id: string): Promise<void> {
+    return withDeviceLock(async () => {
+      const pair = read().find(p => p.id === id);
+      if (!pair) return;
+      await Promise.all([erasePhoto(pair.before.id),erasePhoto(pair.after.id)]);
+      window.localStorage.setItem(KEY, JSON.stringify(read().filter(p => p.id !== id)));
+    });
+  },
 };
 export type PilotRepository = typeof localPilotRepository;
 export const awsPilotRepository: PilotRepository = {

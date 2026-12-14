@@ -12,9 +12,13 @@ export type WasteAction = {
   text: string;
   status: 'planned' | 'in_progress' | 'completed';
   notes?: string;
+  owner?: string;
+  reviewDate?: string;
+  measure?: string;
 };
 
 export type WasteRecord = {
+  version?: string;
   id: string;
   date: string;
   wasteKg: number;
@@ -96,6 +100,9 @@ export function validRecord(value: unknown): string | null {
     if (!isObject(value.action) || !isText(value.action.text, 1000) || !value.action.text.trim()) {
       return 'Describe the proposed action, or remove it.';
     }
+    if (value.action.owner !== undefined && !isText(value.action.owner, 80)) return 'Use a shorter owner name.';
+    if (value.action.reviewDate !== undefined && !isValidDate(value.action.reviewDate)) return 'Choose a valid review date.';
+    if (value.action.measure !== undefined && !isText(value.action.measure, 200)) return 'Keep the measure under 200 characters.';
     if (!ACTION_STATUSES.includes(value.action.status as string)) return 'Choose a valid action status.';
     if (value.action.notes !== undefined && !isText(value.action.notes, 2000)) return 'Action notes must be under 2,000 characters.';
   }

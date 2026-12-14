@@ -52,8 +52,12 @@ Two "cannot assess" answers stay in the excluded count and are not presented as 
 
 The sample-observation table lists dishes alphabetically: "some left on k of m assessable plates", based on run 1, with unclear cases listed separately. It does not attribute the daily waste kilograms to a dish. The actual reasons come from students' feedback and staff discussion.
 
-**Export pilot** downloads the raw pairs, human reviews, and run provenance as JSON. Photo files remain separate. Saved pair inputs are fixed to make repeatability comparable; remove and recreate a pair if its input metadata was wrong. Removing a pair retains photo objects in browser/cloud storage.
+**Export pilot** downloads the raw pairs, human reviews, and run provenance as JSON. Photo files remain separate. Saved pair inputs are fixed to make repeatability comparable; remove and recreate a pair if its input metadata was wrong. Removing a pair also erases its two stored photos.
 
 ## Research basis
 
 [Ni et al.'s 2025 conference abstract](https://nsa-2025.p.asnevents.com.au/days/2025-12-04/abstract/129505) evaluated 1,763 hospital plates using human photo ratings, a seven-point scale, standard serving sizes, and weighed leftovers. [Parent et al. (2012)](https://experts.mcmaster.ca/scholarly-works/657546) compared human digital-image and on-site assessments across 551 plates. They motivate a photo-rating workflow; neither validates Bedrock or this five-bin mess pilot. The five-bin rubric here is an adaptation, not a replication of those studies.
+
+## Withdraw a plate pair
+
+Open the pair and choose **Remove pair** to erase its ratings and both stored images. Retry if storage is temporarily unavailable. New pilot images saved in the cloud expire after 90 days, including uploads abandoned before a pair is saved. Device backups and any copies already exported must be managed separately.

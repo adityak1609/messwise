@@ -64,7 +64,7 @@ describe('AWS workspace navigation', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open AWS workspace' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Every meal is a chance to do better.' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Today’s service' })).toBeTruthy();
     expect(screen.getByText(cloudRecord.menu.lunch)).toBeTruthy();
     expect(screen.queryByRole('heading', { level: 1, name: 'Data & AWS' })).toBeNull();
     expect(localStorage.getItem('messwise.mode.v1')).toBe('aws');
@@ -81,7 +81,7 @@ describe('AWS workspace navigation', () => {
 
     await user.click(screen.getByRole('button', { name: 'Sign in to AWS workspace' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Every meal is a chance to do better.' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Today’s service' })).toBeTruthy();
     expect(await screen.findByText(cloudRecord.menu.lunch)).toBeTruthy();
     expect(screen.queryByRole('heading', { level: 1, name: 'Data & AWS' })).toBeNull();
     expect(screen.queryByText(/viewing fictional sample data/)).toBeNull();
@@ -103,7 +103,7 @@ describe('AWS workspace navigation', () => {
     await user.click(openWorkspace);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Data & AWS' })).toBeTruthy();
-    expect(screen.queryByRole('heading', { level: 1, name: 'Every meal is a chance to do better.' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Today’s service' })).toBeNull();
     expect(aws.list).not.toHaveBeenCalled();
     expect(localStorage.getItem('messwise.mode.v1')).toBe('demo');
     expect(fetch).not.toHaveBeenCalled();

@@ -18,18 +18,19 @@ MessWise's interface, illustrations, record workflow, calculations, and AWS conf
 | fflate | Deployment ZIP archives | MIT | https://github.com/101arrowz/fflate |
 | yaml | CloudFormation template conversion | ISC | https://github.com/eemeli/yaml |
 | AWS SDK for JavaScript v3 | AWS API integration and photo signing | Apache-2.0 | https://github.com/aws/aws-sdk-js-v3 |
-| DM Sans | Typography served by Google Fonts | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/dmsans |
-| Manrope | Typography served by Google Fonts | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/manrope |
+| DM Sans | Bundled interface typography | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/dmsans |
+| Barlow Condensed | Bundled display typography | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/barlowcondensed |
 
 Exact dependency versions are recorded in the root and backend package lock files. Dependencies include their own licence files in installed packages. Keep their applicable notices when redistributing them.
 
 The console Lambda package includes licence/notice files for bundled third-party packages under `licenses/`; esbuild also preserves legal comments. Transitive dependencies retain their respective upstream licences.
 
 Each frontend build includes `third-party-notices.txt` with these credits and the complete React, React DOM, Scheduler, Lucide, and fc-menu licence notices.
+The font licence texts ship alongside the font files in `public/fonts/`.
 
 ## Data and images
 
-The seven demonstration records are fictional examples created for this app, explicitly labelled in the interface. They contain no fabricated measurement-board photographs. The bowl illustration and favicon are original SVG artwork.
+The seven demonstration records are fictional examples created for this app, explicitly labelled in the interface. They contain no fabricated measurement-board photographs. The bowl illustration and favicon are original SVG artwork. The decorative thali image on the overview was generated using OpenAI ImageGen.
 
 The dated Food Court 2 menu for 5–11 October 2026 was supplied by the user through [Tikmit / Food Court Menus](https://tikmit.com/week/full?id=2026-10-05_to_2026-10-11), created by Aadit Agrawal. Dish names were extracted from that site's public menu bundle; source provenance is retained in `src/data/weekly-menu.json`. This is published menu information, not measured waste. No website implementation code was copied. The upstream [fc-menu repository](https://github.com/aaditagrawal/fc-menu) uses the MIT licence; its full notice is retained in `docs/licenses/fc-menu-MIT.txt` and included in the frontend notices.
 

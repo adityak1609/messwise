@@ -120,3 +120,19 @@ test('model schema rejects non-bin values, missing dishes, duplicates, and unfin
   assert.throws(() => parseModelResponse(output([ratings[0], ratings[0]]), dishes));
   assert.throws(() => parseModelResponse({ ...output(ratings), stopReason: 'max_tokens' }, dishes));
 });
+
+test('a withdrawal retries interrupted photo erasure before deleting the pair',async()=>{
+  const deleted = [];
+  let interrupted = false;
+  const f = fixture({s3:{async send(command) {
+    assert.equal(command.constructor.name,'DeleteObjectCommand');
+    if (deleted.length === 1 && !interrupted) {interrupted=true;throw new Error('storage interrupted');}
+    deleted.push(command.input.Key);
+    return {};
+  }}});
+  const pair = await f.save(fresh());
+  assert.equal((await f.call('DELETE /plate-pairs/{id}',pair)).statusCode,500);
+  assert.equal((await f.call('PUT /plate-pairs/{id}',pair)).statusCode,409);
+  assert.equal((await f.call('DELETE /plate-pairs/{id}',pair)).statusCode,204);
+  assert.deepEqual(new Set(deleted),new Set([pair.before.key,pair.after.key]));
+});

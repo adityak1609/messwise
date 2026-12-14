@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, CalendarDays, Camera, ClipboardList, CloudOff, Info, Loader2, Plus, Search, Sprout, Target, Users, Weight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Camera, ClipboardList, CloudOff, Info, Loader2, Plus, Search, Sprout, Target, UserRound, Users, Weight, X } from 'lucide-react';
 import type { Photo, WasteRecord } from './lib/domain';
 import type { Repository } from './lib/repository';
 import { number, prettyDate, scopeLabels, statuses } from './lib/presentation';
@@ -29,12 +29,41 @@ export function Empty({ icon, title, text, action, onAction }: { icon: ReactNode
   return <div className="empty"><div className="empty-icon">{icon}</div><h3>{title}</h3><p>{text}</p>{action && <button className="button secondary small" onClick={onAction}><Plus size={15} />{action}</button>}</div>;
 }
 export function RecordTable({ records, onEdit, compact = false }: { records: WasteRecord[]; onEdit: (record: WasteRecord) => void; compact?: boolean }) {
-  return <div className="table-scroll"><table><thead><tr><th>Date</th><th>Reported waste</th><th>{compact ? 'Menu snapshot' : 'Menu & coverage'}</th>{!compact && <th>Scope</th>}<th><span className="sr-only">Open record</span></th></tr></thead><tbody>{records.map(record => <tr key={record.id}><td><strong className="date-cell">{prettyDate(record.date)}</strong><small>{prettyDate(record.date, { weekday: 'long' })}</small></td><td><span className="weight-cell">{number(record.wasteKg)} <span>kg</span></span></td><td><span className="menu-cell">{record.menu.lunch || record.menu.dinner || record.menu.breakfast || record.menu.snacks || 'Menu not recorded'}</span><small>{record.coverage}</small></td>{!compact && <td><span className={`status-pill ${record.scope === 'unknown' ? 'amber' : ''}`}>{scopeLabels[record.scope]}</span></td>}<td><button className="icon-button table-open" aria-label={`Open entry for ${prettyDate(record.date)}`} onClick={() => onEdit(record)}><ArrowUpRight size={17} /></button></td></tr>)}</tbody></table></div>;
+  return <div className="table-scroll">
+    <table className="record-table" role="table" aria-label="Daily entries">
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" scope="col">Date</th>
+        <th role="columnheader" scope="col">Reported waste</th>
+        <th role="columnheader" scope="col">{compact ? 'Menu snapshot' : 'Menu & coverage'}</th>
+        {!compact && <th role="columnheader" scope="col">Scope</th>}
+        <th role="columnheader" scope="col"><span className="sr-only">Open record</span></th>
+      </tr></thead>
+      <tbody role="rowgroup">{records.map(record => <tr key={record.id} role="row">
+        <td className="record-date" role="cell"><time dateTime={record.date} className="date-cell">{prettyDate(record.date)}</time><small>{prettyDate(record.date, { weekday: 'long' })}</small></td>
+        <td className="record-weight" role="cell"><span className="weight-cell">{number(record.wasteKg)} <span>kg</span></span></td>
+        <td className="record-menu" role="cell"><span className="menu-cell">{record.menu.lunch || record.menu.dinner || record.menu.breakfast || record.menu.snacks || 'Menu not recorded'}</span><small>{record.coverage}</small></td>
+        {!compact && <td className="record-scope" role="cell"><span className={`status-pill ${record.scope === 'unknown' ? 'amber' : ''}`}>{scopeLabels[record.scope]}</span></td>}
+        <td className="record-open" role="cell"><button className="icon-button table-open" aria-label={`Open entry for ${prettyDate(record.date)}`} onClick={() => onEdit(record)}><ArrowUpRight size={17} /></button></td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
 }
 export function DailyLog({ records, onNew, onEdit }: { records: WasteRecord[]; onNew: () => void; onEdit: (record: WasteRecord) => void }) {
   const [query, setQuery] = useState(''); const [scope, setScope] = useState('all');
   const filtered = records.filter(r => (scope === 'all' || r.scope === scope) && [r.date, r.menu.breakfast, r.menu.lunch, r.menu.dinner, r.menu.snacks, r.notes].join(' ').toLowerCase().includes(query.toLowerCase()));
-  return <section className="card log-card"><div className="log-toolbar"><div className="search-field"><Search size={17} /><input aria-label="Search daily entries" placeholder="Search by date, meal, or note…" value={query} onChange={e => setQuery(e.target.value)} /></div><select className="compact-select" aria-label="Filter by waste scope" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All waste scopes</option>{Object.entries(scopeLabels).map(([key, value]) => <option key={key} value={key}>{value}</option>)}</select></div>{filtered.length ? <RecordTable records={filtered} onEdit={onEdit} /> : <Empty icon={<ClipboardList />} title={records.length ? 'No matching entries' : 'Start with today’s published number'} text={records.length ? 'Try another search or waste scope.' : 'You only need a date and waste weight. Add the menu and context you already know.'} action={records.length ? undefined : 'Add daily entry'} onAction={onNew} />}<div className="table-footer">{filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}<span>One record per date · weights in kilograms</span></div></section>;
+  return <section className="card log-card">
+    <div className="log-toolbar">
+      <div className="search-field"><Search size={17} /><input aria-label="Search daily entries" placeholder="Search by date, meal, or note…" value={query} onChange={e => setQuery(e.target.value)} />
+        {query && <button className="icon-button" aria-label="Clear search" onClick={() => setQuery('')}><X size={15} /></button>}
+      </div>
+      <select className="compact-select" aria-label="Filter by waste scope" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All waste scopes</option>{Object.entries(scopeLabels).map(([key, value]) => <option key={key} value={key}>{value}</option>)}</select>
+    </div>
+    {filtered.length ? <RecordTable records={filtered} onEdit={onEdit} /> : <div>
+      <Empty icon={<ClipboardList />} title={records.length ? 'No matching entries' : 'Start with today’s published number'} text={records.length ? 'Try another search or waste scope.' : 'You only need a date and waste weight. Add the menu and context you already know.'} action={records.length ? undefined : 'Add daily entry'} onAction={onNew} />
+      {records.length > 0 && <div className="reset-filter"><button className="button secondary small" onClick={() => { setQuery(''); setScope('all'); }}>Reset filters</button></div>}
+    </div>}
+    <div className="table-footer"><span role="status">{filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}</span><span>One record per date · weights in kilograms</span></div>
+  </section>;
 }
 export function PhotoImage({ photo, repo, className = '' }: { photo: Photo; repo: Repository; className?: string }) {
   const [url, setUrl] = useState<string | null>(null); const [failed, setFailed] = useState(false);
@@ -47,10 +76,35 @@ export function PhotoImage({ photo, repo, className = '' }: { photo: Photo; repo
 }
 export function PhotoJournal({ records, repo, onNew }: { records: WasteRecord[]; repo: Repository; onNew: () => void }) {
   const [filter, setFilter] = useState('all'); const [selected, setSelected] = useState<{ photo: Photo; record: WasteRecord } | null>(null);
-  const photos = records.flatMap(record => record.photos.map(photo => ({ photo, record }))).filter(item => filter === 'all' || item.photo.kind === filter);
-  return <><div className="info-strip"><Info size={18} /><p>Photos add context. Published measurements supply the kilograms. A few friends’ plates are a small sample of a meal.</p></div><div className="photo-toolbar"><div className="segmented">{[['all', 'All photos'], ['board', 'Waste board'], ['plate', 'Plate observations']].map(([value, label]) => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div><span className="muted">{photos.length} photos</span></div>{photos.length ? <div className="photo-grid">{photos.map(({ photo, record }) => <button className="card photo-card" key={photo.id} onClick={() => setSelected({ photo, record })}><PhotoImage photo={photo} repo={repo} /><div className="photo-caption"><span className="status-pill">{photo.kind === 'board' ? 'SOURCE PHOTO' : 'PLATE OBSERVATION'}</span><strong>{prettyDate(record.date, { day: 'numeric', month: 'long', year: 'numeric' })}</strong><small>{photo.name}</small></div></button>)}</div> : <section className="card"><Empty icon={<Camera />} title="Give your numbers a little context" text="Attach a photo of the published waste board, or a friend’s plate, when you add a daily entry." action="Add an entry with photos" onAction={onNew} /></section>}{selected && <Modal title={selected.photo.kind === 'board' ? 'Published measurement' : 'Plate observation'} onClose={() => setSelected(null)}><PhotoImage photo={selected.photo} repo={repo} className="large-photo" /><p className="muted">{prettyDate(selected.record.date)} · {selected.photo.name}</p></Modal>}</>;
+  const allPhotos = records.flatMap(record => record.photos.map(photo => ({ photo, record })));
+  const photos = allPhotos.filter(item => filter === 'all' || item.photo.kind === filter);
+  return <div className="journal-page">
+    <div className="info-strip"><Info size={18} /><p>Keep photos of published measurements and individual plates alongside the daily log.</p></div>
+    <div className="photo-toolbar"><div className="segmented" role="group" aria-label="Photo type">{[['all', 'All photos'], ['board', 'Waste board'], ['plate', 'Plate observations']].map(([value, label]) => <button key={value} aria-pressed={filter === value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div><span className="muted" role="status">{photos.length} {photos.length === 1 ? 'photo' : 'photos'}</span></div>
+    {photos.length ? <div className="photo-grid">{photos.map(({ photo, record }) => <button className="card photo-card" key={photo.id} onClick={() => setSelected({ photo, record })}><PhotoImage photo={photo} repo={repo} /><div className="photo-caption"><span className="status-pill">{photo.kind === 'board' ? 'Waste board' : 'Plate observation'}</span><strong>{prettyDate(record.date, { day: 'numeric', month: 'long', year: 'numeric' })}</strong><small>{photo.name}</small></div></button>)}</div> : <section className="card">
+      {allPhotos.length ? <><Empty icon={<Camera />} title="No photos in this category" text="Switch categories to see the photos in this workspace."/><div className="reset-filter"><button className="button secondary small" onClick={() => setFilter('all')}>View all photos</button></div></> :
+        <Empty icon={<Camera />} title="No photos yet" text="Attach a photo of the published waste board or a volunteer’s plate when you add a daily entry." action="Add an entry with photos" onAction={onNew} />}
+    </section>}
+    {selected && <Modal title={selected.photo.kind === 'board' ? 'Published measurement' : 'Plate observation'} onClose={() => setSelected(null)}><PhotoImage photo={selected.photo} repo={repo} className="large-photo" /><p className="muted">{prettyDate(selected.record.date)} · {selected.photo.name}</p></Modal>}
+  </div>;
 }
 export function Actions({ records, demo, onNew, onEdit, onStatus }: { records: WasteRecord[]; demo: boolean; onNew: () => void; onEdit: (record: WasteRecord) => void; onStatus: (record: WasteRecord, status: NonNullable<WasteRecord['action']>['status']) => Promise<void> }) {
   const actions = records.filter(record => record.action); const [busy, setBusy] = useState<string | null>(null);
-  return <><div className="info-strip"><Sprout size={19} /><p>Agree on one small experiment with your mess team. Record the change and follow up with later measurements.</p></div>{actions.length ? <div className="action-grid">{actions.map(record => <article className="card action-card" key={record.id}><div className="action-card-top"><span className={`status-pill ${record.action!.status === 'completed' ? '' : 'amber'}`}>{statuses[record.action!.status]}</span><span className="muted">{prettyDate(record.date)}</span></div><h2>{record.action!.text}</h2><p>{record.action!.notes || 'No follow-up note yet. Use the daily entry to record what the team observes.'}</p><div className="action-card-bottom"><button className="text-button" onClick={() => onEdit(record)}>View entry <ArrowRight size={15} /></button><select className="compact-select" aria-label={`Status of ${record.action!.text}`} value={record.action!.status} disabled={demo || busy === record.id} onChange={async e => { const status = e.target.value as NonNullable<WasteRecord['action']>['status']; setBusy(record.id); try { await onStatus(record, status); } finally { setBusy(null); } }}>{Object.entries(statuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div></article>)}</div> : <section className="card"><Empty icon={<Target />} title="One small change is a good start" text="Add a proposed action to a daily entry. Try a portion-choice conversation or confirm what the waste measurement includes." action="Add a daily entry" onAction={onNew} /></section>}<p className="quiet-note"><Info size={14} /> Changes between days are observations. Attendance, menus, and measurement coverage can affect the totals.</p></>;
+  return <div className="actions-page"><div className="info-strip"><Sprout size={19} /><p>Agree on one small experiment with your mess team. Record the change and follow up with later measurements.</p></div>
+    {actions.length ? <div className="action-grid">{actions.map(record => {
+      const action = record.action!;
+      return <article className="card action-card" data-status={action.status} key={record.id}>
+        <div className="action-card-top"><span className="status-pill">{statuses[action.status]}</span><time className="muted" dateTime={record.date}>{prettyDate(record.date)}</time></div>
+        <h2>{action.text}</h2>
+        {(action.owner || action.reviewDate || action.measure) && <dl className="action-facts">
+          {action.owner && <div><dt><UserRound size={14}/>Owner</dt><dd>{action.owner}</dd></div>}
+          {action.reviewDate && <div><dt><CalendarDays size={14}/>Review</dt><dd>{prettyDate(action.reviewDate)}</dd></div>}
+          {action.measure && <div><dt><Target size={14}/>Measure</dt><dd>{action.measure}</dd></div>}
+        </dl>}
+        {action.notes && <p className="action-note">{action.notes}</p>}
+        <div className="action-card-bottom"><button className="text-button" onClick={() => onEdit(record)}>View entry <ArrowRight size={15} /></button><select className="compact-select" aria-label={`Status of ${action.text}`} value={action.status} disabled={demo || busy === record.id} onChange={async e => { const status = e.target.value as typeof action.status; setBusy(record.id); try { await onStatus(record, status); } finally { setBusy(null); } }}>{Object.entries(statuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+      </article>;
+    })}</div> : <section className="card"><Empty icon={<Target />} title="No follow-up actions yet" text="Add a proposed action to a daily entry. Try a portion-choice conversation or confirm what the waste measurement includes." action="Add a daily entry" onAction={onNew} /></section>}
+    <p className="quiet-note"><Info size={14} /> Changes between days are observations. Attendance, menus, and measurement coverage can affect the totals.</p>
+  </div>;
 }

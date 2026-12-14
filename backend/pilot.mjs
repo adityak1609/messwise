@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { QueryCommand, GetCommand, PutCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb';
-import { GetObjectCommand } from '@aws-sdk/client-s3';
+import { DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
 import { ValidationError, validateId, validatePhotoKey, PHOTO_TYPES } from './validation.mjs';
 
@@ -114,6 +114,7 @@ export function createPilotHandler({ db, s3, bedrock, table, bucket, modelId = M
     const previous = (await db.send(new GetCommand({ TableName: table, Key: key, ConsistentRead: true }))).Item;
     const now = new Date().toISOString();
     const active = previous?.scoring && Date.now() - Date.parse(previous.scoring.startedAt) < 45000;
+    if (previous?.withdrawing && event.routeKey !== 'DELETE /plate-pairs/{id}') throw conflict('Withdrawal in progress. Retry removing this pair.');
     if (active) throw conflict('This pair is being scored. Wait briefly, then reload.');
     async function put(item, expected = previous) {
       await db.send(new PutCommand({ TableName: table, Item: item,
@@ -132,7 +133,12 @@ export function createPilotHandler({ db, s3, bedrock, table, bucket, modelId = M
     }
     if (!previous) return response(404, { message: 'Plate pair not found.', requestId });
     if (event.routeKey === 'DELETE /plate-pairs/{id}') {
-      await db.send(new DeleteCommand({ TableName: table, Key: key, ConditionExpression: '#v = :v', ExpressionAttributeNames: { '#v': 'version' }, ExpressionAttributeValues: { ':v': previous.version } }));
+      const withdrawal = previous.withdrawing ? previous : {...previous, withdrawing:true, version:randomUUID()};
+      if (!previous.withdrawing) await put(withdrawal);
+      for (const photo of [previous.pair.before, previous.pair.after]) {
+        await s3.send(new DeleteObjectCommand({Bucket:bucket, Key:validatePhotoKey(photo.key,userId)}));
+      }
+      await db.send(new DeleteCommand({ TableName: table, Key: key, ConditionExpression: '#v = :v', ExpressionAttributeNames: { '#v': 'version' }, ExpressionAttributeValues: { ':v': withdrawal.version } }));
       return response(204);
     }
     if (event.routeKey !== 'POST /plate-pairs/{id}/score') return response(404, { message: 'Route not found.', requestId });

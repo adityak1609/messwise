@@ -111,10 +111,11 @@ describe('local daily record persistence', () => {
   it('persists edits and rejects a second record for the same calendar day', async () => {
     useMemoryStorage();
     const record = base();
-    await localRepository.save(record);
+    const initial = await localRepository.save(record);
     await expect(localRepository.save({ ...record, id: crypto.randomUUID() })).rejects.toThrow(/already exists/);
-    await localRepository.save({ ...record, wasteKg: 0 });
-    expect(await localRepository.list()).toEqual([{ ...record, wasteKg: 0 }]);
+    const updated = await localRepository.save({ ...initial, wasteKg: 0 });
+    await expect(localRepository.save({...initial,wasteKg:7})).rejects.toThrow(/changed/);
+    expect(await localRepository.list()).toEqual([updated]);
   });
 
   it('does not overwrite malformed stored data', async () => {
@@ -143,7 +144,7 @@ describe('local daily record persistence', () => {
     const secondUrl = await localRepository.getPhotoUrl(saved.photos[0]);
     expect(await (await fetch(secondUrl!)).text()).toBe('pilot-image');
     URL.revokeObjectURL(secondUrl!);
-    await localRepository.remove(saved.id);
+    await localRepository.remove(saved.id,saved.version);
     expect(await localRepository.getPhotoUrl(photo)).toBeNull();
   });
 

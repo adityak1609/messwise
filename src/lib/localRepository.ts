@@ -1,6 +1,7 @@
+import { withDeviceLock } from './deviceLock';
 import { validRecord, type Photo, type WasteRecord } from './domain';
 
-const RECORDS_KEY = 'messwise.v1';
+export const RECORDS_KEY = 'messwise.v1';
 const DATABASE_NAME = 'messwise.v1.photos';
 const PHOTO_STORE = 'photos';
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -95,6 +96,26 @@ async function photoTransaction<T>(
   });
 }
 
+export async function readPhotoFile(id: string): Promise<Blob | undefined> {
+  return photoTransaction('readonly', store => store.get(id));
+}
+export async function erasePhoto(id: string) {
+  await photoTransaction('readwrite', store => store.delete(id));
+  revokePhotoUrl(id);
+}
+export async function restorePhotoFiles(files: Map<string,Blob>) {
+  if (!files.size) return;
+  const db = await openPhotoDatabase();
+  try {
+    await new Promise<void>((resolve,reject) => {
+      const tx = db.transaction(PHOTO_STORE,'readwrite');
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(new Error('Photo restore failed. Check available space or use an empty browser workspace.'));
+      for (const [id,blob] of files) tx.objectStore(PHOTO_STORE).add(blob,id);
+    });
+  } finally {db.close();}
+}
+
 function revokePhotoUrl(id: string): void {
   const url = objectUrls.get(id);
   if (url) URL.revokeObjectURL(url);
@@ -107,39 +128,45 @@ export const localRepository = {
   },
 
   async save(record: WasteRecord): Promise<WasteRecord> {
-    const error = validRecord(record);
-    if (error) throw new Error(error);
-    const records = readRecords();
-    if (records.some(existing => existing.date === record.date && existing.id !== record.id)) {
-      throw new Error('A record already exists for this date. Edit that day instead of adding it twice.');
-    }
-    const existingIndex = records.findIndex(existing => existing.id === record.id);
-    const saved = structuredClone(record);
-    if (existingIndex === -1) records.push(saved);
-    else records[existingIndex] = saved;
-    writeRecords(records);
-    return saved;
-  },
-
-  async remove(id: string): Promise<void> {
-    const records = readRecords();
-    const removed = records.find(record => record.id === id);
-    if (!removed) return;
-    const remaining = records.filter(record => record.id !== id);
-    writeRecords(remaining);
-    const retainedPhotoIds = new Set(remaining.flatMap(record => record.photos.map(photo => photo.id)));
-    for (const photo of removed.photos) {
-      if (retainedPhotoIds.has(photo.id)) continue;
-      try {
-        await photoTransaction('readwrite', store => store.delete(photo.id));
-        revokePhotoUrl(photo.id);
-      } catch {
-        throw new Error('The daily record was removed, but an attached photo could not be cleaned up. Your browser may still retain that attachment.');
+    return withDeviceLock(async () => {
+      const error = validRecord(record);
+      if (error) throw new Error(error);
+      const records = readRecords();
+      if (records.some(existing => existing.date === record.date && existing.id !== record.id)) {
+        throw new Error('A record already exists for this date. Edit that day instead of adding it twice.');
       }
-    }
+      const existingIndex = records.findIndex(existing => existing.id === record.id);
+      if (records[existingIndex]?.version !== record.version) throw new Error('This entry changed. Reopen the saved entry before applying your edit.');
+      const saved = structuredClone({ ...record, version: crypto.randomUUID() });
+      if (existingIndex === -1) records.push(saved);
+      else records[existingIndex] = saved;
+      writeRecords(records);
+      return saved;
+    });
   },
 
-  async putPhoto(file: File, kind: Photo['kind']): Promise<Photo> {
+  async remove(id: string, version?: string): Promise<void> {
+    return withDeviceLock(async () => {
+      const records = readRecords();
+      const removed = records.find(record => record.id === id);
+      if (!removed) return;
+      if (removed.version !== version) throw new Error('This entry changed. Reload before removing it.');
+      const remaining = records.filter(record => record.id !== id);
+      writeRecords(remaining);
+      const retainedPhotoIds = new Set(remaining.flatMap(record => record.photos.map(photo => photo.id)));
+      for (const photo of removed.photos) {
+        if (retainedPhotoIds.has(photo.id)) continue;
+        try {
+          await photoTransaction('readwrite', store => store.delete(photo.id));
+          revokePhotoUrl(photo.id);
+        } catch {
+          throw new Error('The daily record was removed, but an attached photo could not be cleaned up. Your browser may still retain that attachment.');
+        }
+      }
+    });
+  },
+
+  async putPhoto(file: File, kind: Photo['kind'], _pilot = false): Promise<Photo> {
     if (!(file instanceof Blob) || file.size === 0) throw new Error('Choose a non-empty photo.');
     if (file.size > MAX_PHOTO_BYTES) throw new Error('Each photo must be 5 MB or smaller.');
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {

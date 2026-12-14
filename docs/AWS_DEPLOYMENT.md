@@ -2,6 +2,14 @@
 
 This guide turns the local app into an AWS-backed app. The console route below works with website sign-in and needs no AWS access keys on your laptop. Choose one AWS region and use it for every backend resource. The files have been prepared locally; they do not create resources until you deploy them.
 
+## Shared kitchen setup
+
+Deploy the matching backend template and frontend build together. In the Cognito user pool, create a group such as `kitchen-east` and add each staff member’s individual account. Assign one kitchen group per person and have them sign in again to obtain updated claims. Group names use the prefix `kitchen-` followed by letters, digits, underscores or hyphens.
+
+The group shares published plans, recurring menus and meal actuals. Daily waste entries, source photos and plate reviews stay with their original accounts. Accounts without a kitchen group use their personal meal history. Joining a group selects its history without copying private measurements into the kitchen.
+
+To verify a rollout, publish a lunch plan with one staff account, open it with another account in the same kitchen, and record actuals. A different kitchen should have its own service list. New cloud pilot photos expire after 90 days. Withdrawing a plate pair removes its two stored photos. Existing downloaded backups are independent copies.
+
 ## Let the coding assistant deploy
 
 AWS CLI v2.32.0 and newer support [browser login using your existing AWS console account](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html). On Windows, run `./scripts/Connect-Aws.ps1` from the project folder and complete sign-in in your browser. The helper uses an installed CLI or the official portable CLI prepared under `.tools/awscli/portable`. Its default region is `us-east-1`; select the account intended for this project.

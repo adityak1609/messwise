@@ -88,6 +88,12 @@ Resources:
       OwnershipControls:
         Rules:
           - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpirePilotImages
+            Prefix: pilot/
+            Status: Enabled
+            ExpirationInDays: 90
       BucketEncryption:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
@@ -156,11 +162,13 @@ Resources:
             Version: '2012-10-17'
             Statement:
               - Effect: Allow
-                Action: [dynamodb:Query, dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem]
+                Action: [dynamodb:Query, dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
                 Resource: !GetAtt RecordsTable.Arn
               - Effect: Allow
-                Action: [s3:GetObject, s3:PutObject]
-                Resource: !Sub '${PhotosBucket.Arn}/users/*'
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub '${PhotosBucket.Arn}/users/*'
+                  - !Sub '${PhotosBucket.Arn}/pilot/*'
               - Effect: Allow
                 Action: bedrock:InvokeModel
                 Resource: !Sub 'arn:${AWS::Partition}:bedrock:${BedrockRegion}::foundation-model/amazon.nova-lite-v1:0'
@@ -186,6 +194,42 @@ Resources:
           BEDROCK_REGION: !Ref BedrockRegion
           ENABLE_PLATE_SCORING: !Ref EnablePlateScoring
       Events:
+        ListKitchenPlans:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /kitchen-plans
+            Method: GET
+        SaveKitchenMenu:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /kitchen-menu
+            Method: PUT
+        PublishKitchenPlan:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /kitchen-plans/{date}/{meal}
+            Method: PUT
+        ListMealServices:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /meal-services
+            Method: GET
+        SaveMealService:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /meal-services/{date}/{meal}
+            Method: PUT
+        DeleteMealService:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /meal-services/{date}/{meal}
+            Method: DELETE
         ListPlatePairs:
           Type: HttpApi
           Properties:

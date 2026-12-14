@@ -30,7 +30,7 @@ test('moving an entry to another day removes the old date reservation',async()=>
   let transaction;
   const previous={record,version:'old-version',createdAt:'2026-10-08T12:00:00Z'};
   const handler=make(async command=>{if(command.constructor.name==='GetCommand')return{Item:previous};transaction=command.input;return{};});
-  const result=await handler(event('PUT /records/{id}',{pathParameters:{id},body:JSON.stringify({...record,date:'2026-10-09'})}));
+  const result=await handler(event('PUT /records/{id}',{pathParameters:{id},body:JSON.stringify({...record,version:previous.version,date:'2026-10-09'})}));
   assert.equal(result.statusCode,200);assert.equal(transaction.TransactItems.length,3);
   assert.equal(transaction.TransactItems[2].Delete.Key.sk,'DATE#2026-10-08');
 });
@@ -50,4 +50,13 @@ test('another account cannot request a signed photo URL',async()=>{
   let signed=false;const handler=make(()=>{}, {signUrl:async()=>{signed=true;return'url';}});
   const result=await handler(event('GET /photos',{queryStringParameters:{key:'users/another-user/'+id+'.jpg'}}));
   assert.equal(result.statusCode,400);assert.equal(signed,false);
+});
+
+test('stale daily edits and deletes return a conflict without modifying the saved entry',async()=>{
+  const handler=make(async command=>{
+    assert.equal(command.constructor.name,'GetCommand');
+    return {Item:{record:{...record,wasteKg:42},version:'current',createdAt:'2026-10-08T12:00:00Z'}};
+  });
+  assert.equal((await handler(event('PUT /records/{id}',{pathParameters:{id},body:JSON.stringify({...record,version:'older'})}))).statusCode,409);
+  assert.equal((await handler(event('DELETE /records/{id}',{pathParameters:{id},queryStringParameters:{version:'older'}}))).statusCode,409);
 });

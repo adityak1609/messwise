@@ -128,7 +128,7 @@ describe('Workspace updates from other tabs', () => {
     localStorage.clear();
     await storageChanged(null);
 
-    expect(await screen.findByText('Your first number tells a story')).toBeTruthy();
+    expect(await screen.findByText('No waste entries yet')).toBeTruthy();
     expect(screen.queryByText(record.menu.lunch)).toBeNull();
     expect(list).toHaveBeenCalledTimes(1);
     expect(write).not.toHaveBeenCalled();

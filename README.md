@@ -1,91 +1,76 @@
 # MessWise
 
-**Hackathon team:** crypto_knights (solo entrant). See the [submission writeup](docs/SUBMISSION.md) and [2:40 demo guide](docs/THREE_MINUTE_DEMO.md).
+MessWise helps campus dining teams plan meals, log reported food waste, and track follow-up actions. The React and TypeScript frontend runs on AWS Amplify, with a private workspace backed by Amazon Cognito, API Gateway, AWS Lambda, DynamoDB, and S3.
 
-A small food-waste log for a campus mess: turn the daily published waste figure, menu, and supporting photos into a record that staff can review and act on.
+**[Open the live app](https://pilot.d3b3z2kcn310jh.amplifyapp.com)** · Opens in a clearly labelled sample workspace. The private AWS workspace needs an administrator-created Cognito account.
 
-The three-day scope is one mess. Daily kilograms are the main measure; photos add context and are never used to estimate grams. Sample records are illustrative, not field results.
+![MessWise overview with the meal planner, sample waste metrics, and recent entries](docs/messwise-overview.png)
 
-**Live application:** [Open MessWise](https://pilot.d3b3z2kcn310jh.amplifyapp.com). The app opens with labelled sample data; the private AWS workspace requires an administrator-created Cognito login.
+*The live demo opens with fictional sample data.*
 
-Deployment rechecked on **11 October 2026**: Amplify hosting, Cognito first-login/password flow, Lambda/API CORS, DynamoDB save/reload and user isolation, private S3 upload/retrieval, and locked paired-photo human reviews. All 13 live API checks passed; disposable technical test data was removed. Plate observations, vision-model accuracy and follow-up outcomes remain to be evaluated. Bedrock reports `NOT_AUTHORIZED`, and a minimal direct Converse request returns `ValidationException: Operation not allowed`; no successful inference is claimed. The daily tracker and human-review workflow remain usable while model access is resolved.
-
-The private pilot workspace now contains seven daily weights supplied by the mess participant for **5–11 October 2026**, totalling **603 kg** (86.1 kg/day), with the matching dated menus. The participant confirmed all seven weights as measured. Two real after-eating photos from two different students' Thursday lunch plates are attached to the **8 October** record and verified through private S3 retrieval. They are unpaired observations: original serving photos, plate weights, ratings and model results have not been collected. The separately reported **87 kg daily total** is not attributed to lunch or these plates. Waste scope and covered meals remain unconfirmed; distinct-student counts are kept as notes rather than meal-serving denominators. Original source-notice photos, plate evaluation and follow-up outcomes remain to be collected.
-
-## Run locally
-
-Use Node.js 22 or later and npm. From the project directory:
-
-```powershell
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. Local mode works without AWS configuration and stores data in this browser. Clearing site data removes local records/photos; local storage is not shared across devices.
-
-```powershell
-npm test
-npm --prefix backend install
-npm run test:backend
-npm run build
-npm run preview
-```
-
-These are commands for reproducing the checks, not a claim that a cloud deployment has passed them.
-
-For website-only AWS deployment, run `npm run package:aws`. It creates ready-to-upload Lambda, CloudFormation, and Amplify files in `.artifacts/aws/`. Follow the [console deployment steps](docs/AWS_DEPLOYMENT.md#website-only-deployment). Rebuild the frontend after setting the real AWS identifiers.
-
-## Collect only what is available
-
-| Field | What to record |
-| --- | --- |
-| Date and waste kg | Copy the mess's posted figure and attach its source photo when available. |
-| Menu | The food served during the period covered by the figure. |
-| Coverage and scope | Which meals are included; plate waste, kitchen waste, combined waste, or unconfirmed. |
-| Attendance, optional | Meals served during the same covered meals. Leave blank if only enrolment is known. |
-| Plate photos, optional | Friends' consented photos and feedback. Three photos are examples, not a representative survey. |
-| Action | A proposed change, its status, and a follow-up note. |
-
-Attendance is optional. Grams per meal served is `waste kg × 1000 ÷ meal servings`; registered students are a different denominator and must not be entered as meals served. Missing attendance suppresses the per-meal metric. Compare measurements only when their coverage and scope match.
-
-### Linked weekly menu
-
-The user-supplied [Tikmit menu for 5–11 October 2026](https://tikmit.com/week/full?id=2026-10-05_to_2026-10-11), labelled **Food Court 2**, is included as a dated snapshot in `src/data/weekly-menu.json`. New daily entries fill breakfast, lunch, snacks, and dinner for the selected date. Check actual service and edit substitutions. Date changes update untouched fields; edited fields and existing saved menus are preserved. **Use published menu** explicitly replaces the four menu fields. Dates outside this week get no imported dishes, and the snapshot does not refresh automatically.
-
-The plate-pair form offers menu choices for its selected date and meal, with listed alternatives separated. Nothing is preselected: choose only the dishes actually served on that plate, up to eight, or enter substitutions manually. Menus never create waste measurements or plate observations. The source URL, data URL, retrieval time, and bundle generation time are retained with the snapshot. The menu provider is credited in `THIRD_PARTY_NOTICES.md`.
-
-Daily waste cannot be attributed to a particular dish from a daily menu alone. A before/after change is an observation, not evidence that an action caused a reduction. The app does not calculate money, carbon, compost, or biogas savings from unverified factors. Recording amounts and reasons is consistent with [EPA food-waste assessment guidance](https://www.epa.gov/sustainable-management-food/tools-preventing-and-diverting-wasted-food).
-
-## Optional plate pilot
-
-**Plate pilot** stores before/after photo pairs separately from daily measurements. Two people rate each served dish in quarter steps (or "cannot assess") before an optional Amazon Bedrock request. Human ratings are locked, the model receives no human scores or student feedback, and a second run checks repeatability. The evaluation reports plate and dish counts, exact/within-step agreement, and excluded unclear observations. Local mode supports the collection and human-review flow; Bedrock requires the AWS deployment.
-
-Start with five pairs. See the [pilot protocol and evaluation guide](docs/PLATE_PILOT.md). Scores are experimental visual estimates and do not produce grams. JSON exports contain ratings and model provenance; image files are separate.
-
-## AWS path
-
-The live application uses Amplify Hosting and the backend shown below in `us-east-1`. The repository also includes the template and instructions for deploying your own private workspace. Local mode does not demonstrate AWS use.
+## Architecture
 
 ```mermaid
 flowchart LR
-  Browser[React app / Amplify Hosting] --> Cognito[Amazon Cognito sign-in]
+  Browser[React app on Amplify Hosting] --> Cognito[Amazon Cognito]
   Browser --> API[API Gateway HTTP API]
   API --> Lambda[AWS Lambda]
   Lambda --> DB[DynamoDB records]
-  Lambda --> S3[Private S3 photo bucket]
-  Browser -->|Presigned photo upload| S3
+  Lambda --> S3[Private S3 photos]
+  Browser -->|Signed upload and retrieval| S3
   Lambda --> Logs[CloudWatch logs]
-  Lambda -->|Optional paired-photo scoring| Bedrock[Amazon Bedrock / Nova Lite]
+  Lambda -.->|Optional scoring; access blocked| Bedrock[Amazon Bedrock / Nova Lite]
 ```
 
-The backend uses Node.js 22. Cognito restricts account creation to administrators; API requests are authenticated and each user's data is isolated. Photos use short-lived signed access. See [AWS deployment](docs/AWS_DEPLOYMENT.md) for setup and validation.
+CloudFormation defines the backend. DynamoDB transactions reserve one daily record per user and date, and version checks reject stale updates. The API authorizes reads and writes against the signed-in user's identity and issues short-lived presigned URLs for private photos.
 
-Copy `.env.example` to `.env.local` and fill the three public frontend configuration values only when the backend has been deployed. Restart Vite after changes, or rebuild before hosting. Never put AWS access keys or passwords into a `VITE_` variable.
+## What has been verified
 
-## Submission materials
+- **Working AWS path:** On 11 October 2026, 13 live API checks covered sign-in, record save and reload, user isolation, private photo upload and retrieval, and locked paired-photo human reviews. The frontend is hosted on Amplify; authenticated records live in DynamoDB and photos in private S3.
+- **Small field sample:** One participant supplied and confirmed seven daily weights for one mess, 5–11 October 2026: **603 kg total** and **86.1 kg/day**. Two after-eating photos from different students are attached to the 8 October record. The separately reported **87 kg daily total** is not attributed to those plates or to lunch.
+- **Limits:** Waste composition and covered meals are unconfirmed. The original source notices, before-eating plate photos, plate weights, staff intervention, and follow-up measurements have not been collected. No waste reduction or model accuracy is claimed.
+- **AI status:** Bedrock reports `NOT_AUTHORIZED`; a direct Converse request returned `ValidationException: Operation not allowed`. Paired-photo scoring has not run successfully in the deployment. The tracker and human-review flow remain usable.
 
-- [Under-three-minute demo script](docs/THREE_MINUTE_DEMO.md)
-- [Writeup template](docs/SUBMISSION.md)
-- [Dependency and asset credits](THIRD_PARTY_NOTICES.md)
+## Plan and close a service
 
-Replace submission placeholders with verified facts. Keep a real repository history of work completed during the event. The owner has not yet selected a licence for the original project code; dependency licences are recorded separately.
+From **Today’s service**, open the meal planner, pick a meal and date, then publish the menu, diners and cooked quantities. A cook can reopen the plan and use **Record actual meal** to enter the headcount and any measured leftovers or stockouts. Forecast details and recurring menus are optional.
+
+The attendance forecast weights prior services by recency, weekday, and menu similarity. Its walk-forward evaluation compares mean absolute error against a median of recent attendance using only data available before each evaluated meal.
+
+Device backups in **Data & AWS** include photos, published plans, recurring menus, meal actuals, daily records and plate reviews. Restore into an empty device workspace. Shared kitchen accounts require the updated API and a kitchen group as described in the [deployment guide](docs/AWS_DEPLOYMENT.md#shared-kitchen-setup).
+
+## What the app does
+
+- Logs a reported daily weight alongside menu, coverage, waste scope, source photos, and notes.
+- Shows daily trends and supports action status, follow-up notes, and JSON export.
+- Offers three clearly separated workspaces: fictional sample data, device-local data, and a private AWS account.
+- Stores before/after plate pairs and two independent human reviews for a future small evaluation. These visual ratings never become gram estimates.
+
+The [dated Food Court 2 menu snapshot](src/data/weekly-menu.json) helps fill entries for 5–11 October 2026; users can correct substitutions. A menu does not establish what caused waste. Per-meal figures appear only when actual meal servings for the same coverage are supplied; enrolled-student counts are not used as that denominator.
+
+## Run locally
+
+Use Node.js 22 or later and npm:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. Device-local records and photos stay in that browser and disappear if its site data is cleared.
+
+```sh
+npm test
+npm ci --prefix backend
+npm run test:backend
+npm run build
+```
+
+[GitHub Actions CI](.github/workflows/ci.yml) runs the frontend tests, backend tests, and production build on pushes and pull requests. It does not deploy to AWS. To package a separate AWS workspace, run `npm run package:aws` and follow the [deployment guide](docs/AWS_DEPLOYMENT.md).
+
+## Further detail
+
+- [AWS deployment and validation](docs/AWS_DEPLOYMENT.md)
+- [Plate-pilot protocol and evaluation criteria](docs/PLATE_PILOT.md)
+- [Dependency, asset, and menu credits](THIRD_PARTY_NOTICES.md)
+- [Hackathon submission writeup](docs/SUBMISSION.md)
